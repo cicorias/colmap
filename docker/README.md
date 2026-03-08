@@ -40,6 +40,49 @@
     ./run-gui.sh /path/where/your/working/folder/is
     ```
 
+## Running the GUI on WSL2 (Windows)
+
+If you are using WSL2, the standard `run-gui.sh` script will not work because
+it depends on `xhost`, which is not available in WSL. Use the WSL-specific
+script with a Windows X11 server instead.
+
+> **Note:** This has only been tested with
+> [X410 (version 3)](https://apps.microsoft.com/detail/9NLP712ZMN9Q) from the
+> Microsoft Store. Other X11 servers such as VcXsrv may also work but are
+> untested.
+
+### 1. Install an X11 server on Windows
+
+**X410 (tested):** Install from the
+[Microsoft Store](https://apps.microsoft.com/detail/9NLP712ZMN9Q?hl=en-us&gl=US&ocid=pdpshare).
+
+**VcXsrv (untested alternative):**
+
+```powershell
+winget install vcxsrv
+```
+
+### 2. Configure the X11 server
+
+Ensure the X11 server is running with **public/open access** enabled:
+
+- **X410:** Settings → ☑ Allow Public Access
+- **VcXsrv:** XLaunch → Multiple windows → Display 0 → Start no client
+  → ☑ Disable access control → ☑ Native opengl → Finish
+
+> If Windows Firewall prompts, allow the X11 server on **Private networks**.
+
+### 3. Run the script
+
+```bash
+./run-gui-wsl.sh /path/where/your/working/folder/is
+```
+
+The script auto-detects the Windows host IP and connects to VcXsrv over TCP.
+NVIDIA CUDA is used automatically if the
+[NVIDIA CUDA on WSL](https://docs.nvidia.com/cuda/wsl-user-guide/) driver is
+installed.
+
 ## Build from Scratch
 
 After completing steps 1-2, you can build the Docker image from scratch using the **Dockerfile**.
